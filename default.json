@@ -23,6 +23,43 @@
     {
       "matchManagers": ["github-actions"],
       "automerge": true
+    },
+    {
+      "matchDatasources": ["github-runners"],
+      "maxMajorIncrement": 0
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Replace floating GitHub-hosted runner labels with the newest stable version",
+      "managerFilePatterns": [
+        "/(^|/)(workflow-templates|\\.(?:github|gitea|forgejo)/(?:workflows|actions))/.+\\.ya?ml$/"
+      ],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "(?:^|\\r?\\n)[ \\t]*runs-on[ \\t]*:[ \\t]*[^\\r\\n#]*",
+        "(?:^|[\\\"' \\t\\[,])(?<depName>ubuntu|macos|windows)-latest(?:[\\\"' \\t,\\]]|$)"
+      ],
+      "currentValueTemplate": "0",
+      "datasourceTemplate": "github-runners",
+      "versioningTemplate": "regex:^(?<major>\\d+)(?:\\.(?<minor>\\d+))?$",
+      "autoReplaceStringTemplate": "{{{replace 'latest' newValue replaceString}}}"
+    },
+    {
+      "customType": "regex",
+      "description": "Update versioned runner fields in GitHub Actions matrices, preserving architecture suffixes",
+      "managerFilePatterns": [
+        "/(^|/)(workflow-templates|\\.(?:github|gitea|forgejo)/(?:workflows|actions))/.+\\.ya?ml$/"
+      ],
+      "matchStringsStrategy": "recursive",
+      "matchStrings": [
+        "(?:^|\\r?\\n)[ \\t]*(?:-[ \\t]+)?runner[ \\t]*:[ \\t]*[^\\r\\n#]*",
+        "(?:^|[\\\"' \\t])(?<depName>ubuntu|macos|windows)-(?<currentValue>\\d+(?:\\.\\d+)*(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?)(?:[\\\"' \\t]|$)"
+      ],
+      "datasourceTemplate": "github-runners",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "{{{replace currentValue newValue replaceString}}}"
     }
   ]
 }
