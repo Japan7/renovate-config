@@ -34,6 +34,12 @@
     {
       "matchManagers": ["custom.regex"],
       "matchDepTypes": ["floating-runner"],
+      "matchCurrentValue": "/^0$/",
+      "automerge": true
+    },
+    {
+      "matchManagers": ["custom.regex"],
+      "matchDepTypes": ["floating-runner"],
       "matchCurrentValue": "!/^0$/",
       "enabled": false
     }
