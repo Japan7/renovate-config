@@ -7,6 +7,7 @@
     ":automergeDigest",
     ":automergeBranch",
     ":maintainLockFilesMonthly",
+    ":separateMultipleMajorReleases",
     "abandonments:recommended",
     "helpers:pinGitHubActionDigestsToSemver",
     "regexManagers:dockerfileVersions"
