@@ -28,7 +28,14 @@
     },
     {
       "matchDatasources": ["github-runners"],
+      "separateMultipleMajor": false,
       "maxMajorIncrement": 0
+    },
+    {
+      "matchManagers": ["custom.regex"],
+      "matchDepTypes": ["floating-runner"],
+      "matchCurrentValue": "!/^0$/",
+      "enabled": false
     }
   ],
   "customManagers": [
@@ -41,12 +48,13 @@
       "matchStringsStrategy": "recursive",
       "matchStrings": [
         "(?:^|\\r?\\n)[ \\t]*runs-on[ \\t]*:[ \\t]*[^\\r\\n#]*",
-        "(?:^|[\\\"' \\t\\[,])(?<depName>ubuntu|macos|windows)-latest(?:[\\\"' \\t,\\]]|$)"
+        "(?:^|[\\\"' \\t\\[,])(?<depName>ubuntu|macos|windows)-(?<currentValue>latest|\\d+(?:\\.\\d+)*)(?:[\\\"' \\t,\\]]|$)"
       ],
-      "currentValueTemplate": "0",
+      "currentValueTemplate": "{{#if (equals currentValue 'latest')}}0{{else}}{{currentValue}}{{/if}}",
+      "depTypeTemplate": "floating-runner",
       "datasourceTemplate": "github-runners",
       "versioningTemplate": "regex:^(?<major>\\d+)(?:\\.(?<minor>\\d+))?$",
-      "autoReplaceStringTemplate": "{{{replace 'latest' newValue replaceString}}}"
+      "autoReplaceStringTemplate": "{{{replace '(latest|[0-9]+(\\.[0-9]+)*)' newValue replaceString}}}"
     },
     {
       "customType": "regex",
