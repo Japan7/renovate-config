@@ -7,10 +7,11 @@
     ":automergeDigest",
     ":automergeBranch",
     ":maintainLockFilesMonthly",
+    "abandonments:recommended",
     "regexManagers:dockerfileVersions"
   ],
   "configMigration": true,
-  "minimumReleaseAge": "2 days",
+  "minimumReleaseAge": "3 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
   "osvVulnerabilityAlerts": true,
   "packageRules": [
