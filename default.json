@@ -53,7 +53,7 @@
       ],
       "matchStringsStrategy": "recursive",
       "matchStrings": [
-        "(?:^|\\r?\\n)[ \\t]*runs-on[ \\t]*:[ \\t]*[^\\r\\n#]*",
+        "(?:^|\\r?\\n)[ \\t]*(?:-[ \\t]+)?(?:runs-on|runner)[ \\t]*:[ \\t]*[^\\r\\n#]*",
         "(?:^|[\\\"' \\t\\[,])(?<depName>ubuntu|macos|windows)-(?<currentValue>latest|\\d+(?:\\.\\d+)*)(?:[\\\"' \\t,\\]]|$)"
       ],
       "currentValueTemplate": "{{#if (equals currentValue 'latest')}}0{{else}}{{currentValue}}{{/if}}",
